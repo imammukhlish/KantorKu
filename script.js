@@ -18,9 +18,9 @@ const LEGAL_CONTENT = {
   terms: {
     title: 'Syarat & Ketentuan Layanan',
     html: `
-      <p>Dengan mengunduh atau membeli lisensi <strong>Kantorku</strong>, Anda menyetujui ketentuan berikut:</p>
+      <p>Dengan mengunduh Kantorku atau mengaktifkan lisensi apresiasi <strong>Kantorku PRO (Traktir Kopi Rp 15.000)</strong>, Anda menyetujui ketentuan berikut:</p>
       <ul>
-        <li><strong>Hak Penggunaan:</strong> 1 License Key Kantorku PRO (Rp 15.000) berlaku seumur hidup untuk versi rilis 0.x pada perangkat yang terdaftar (maksimal 1 PC Windows + 1 HP Android sesuai pengikatan lisensi).</li>
+        <li><strong>Hak Penggunaan:</strong> 1 License Key Kantorku PRO berlaku seumur hidup untuk versi rilis 0.x pada perangkat Anda (maksimal 1 PC Windows + 1 HP Android sesuai pengikatan lisensi).</li>
         <li><strong>Layanan AI Pihak Ketiga:</strong> Kantorku hanyalah antarmuka produktivitas lokal. Anda menggunakan akun web atau API Key AI pihak ketiga (ChatGPT, Gemini, Claude, DeepSeek, Muse AI, dll.) secara mandiri dan tunduk pada ketentuan masing-masing penyedia AI.</li>
         <li><strong>Larangan Redistribusi:</strong> Dilarang memperjualbelikan ulang kode lisensi, membobol verifikasi lisensi, atau mengklaim ulang aplikasi Kantorku tanpa izin tertulis.</li>
       </ul>
@@ -32,7 +32,7 @@ const LEGAL_CONTENT = {
       <p>Kantorku dirancang dengan prinsip <strong>100% lokal dan aman di perangkat Anda</strong>:</p>
       <ul>
         <li><strong>Data Akun &amp; Percakapan:</strong> Seluruh cookie sesi login web AI, API Key (terenkripsi AES-256-GCM), dokumen Knowledge Base, dan notulen rapat disimpan hanya di perangkat Anda, tidak pernah dikirim ke server kami.</li>
-        <li><strong>Data Pembelian Lisensi:</strong> Saat membeli via Mayar.id, nama, email pembeli, serta ID Perangkat (jika diminta untuk pengikatan perangkat) hanya digunakan untuk menerbitkan License Key resmi dan dukungan purnajual.</li>
+        <li><strong>Data Dukungan / Aktivasi PRO:</strong> Saat melakukan traktir kopi via Mayar.id, nama, email, serta ID Perangkat (bila disertakan) hanya digunakan untuk menerbitkan License Key resmi dan bantuan aktivasi.</li>
         <li><strong>Sinkronisasi PC ↔ HP:</strong> Fitur sinkronisasi berjalan lokal melalui jaringan Wi-Fi/Hotspot Anda dengan PIN 6 digit sementara.</li>
       </ul>
     `,
@@ -40,11 +40,11 @@ const LEGAL_CONTENT = {
   refund: {
     title: 'Kebijakan Pengembalian Dana (Refund Policy)',
     html: `
-      <p>Karena Kantorku PRO adalah <strong>produk digital (License Key)</strong> berharga semi beramal Rp 15.000:</p>
+      <p>Karena Kantorku PRO adalah <strong>kode lisensi digital</strong> dengan kontribusi semi beramal Rp 15.000:</p>
       <ul>
-        <li>Anda sangat disarankan mengunduh dan mencoba <strong>Paket Gratis (Free)</strong> terlebih dahulu untuk memastikan kompatibilitas perangkat sebelum membeli.</li>
-        <li>Pengembalian dana (refund) berlaku <strong>100%</strong> dalam 7 hari apabila License Key gagal diaktifkan karena bug sistem kami dan tim dukungan tidak berhasil menyelesaikannya, atau terjadi pembayaran ganda pada transaksi yang sama.</li>
-        <li>Permintaan refund atau bantuan aktivasi dapat diajukan melalui email dukungan atau WhatsApp dengan melampirkan bukti pembayaran Mayar.id.</li>
+        <li>Anda sangat disarankan mengunduh dan mencoba <strong>Versi Gratis (Free)</strong> terlebih dahulu untuk memastikan aplikasi berjalan lancar di perangkat Anda sebelum mentraktir kopi.</li>
+        <li>Pengembalian dana (refund) berlaku <strong>100%</strong> dalam 7 hari apabila License Key gagal diaktifkan karena kendala sistem kami dan tim dukungan tidak berhasil menyelesaikannya, atau terjadi transaksi ganda.</li>
+        <li>Permintaan refund atau bantuan aktivasi dapat diajukan melalui email dukungan atau WhatsApp dengan melampirkan bukti transaksi Mayar.id.</li>
       </ul>
     `,
   },
@@ -66,7 +66,7 @@ function initKantorkuLanding() {
   });
 
   const waMessage = encodeURIComponent(
-    'Halo Admin Kantorku, saya tertarik dengan Lisensi PRO Rp 15.000 (Semi Beramal).'
+    'Halo Admin Kantorku, saya mau traktir kopi Rp 15.000 untuk mengaktifkan Kantorku PRO.'
   );
   const waHref = `https://wa.me/${KANTORKU_SITE_CONFIG.whatsappNumber}?text=${waMessage}`;
   document.querySelectorAll('.js-wa-link').forEach((el) => {
@@ -110,17 +110,17 @@ function initKantorkuLanding() {
     if (checkoutBody && checkoutModal) {
       checkoutBody.innerHTML = `
         <p>
-          Program <strong>Kantorku PRO Lifetime (Semi Beramal)</strong> dibanderol hanya <strong>${KANTORKU_SITE_CONFIG.priceLabel}</strong> sekali bayar untuk membuka penuh versi Windows Desktop &amp; Android.
+          Terima kasih! Dengan <strong>mentraktir 1 kopi Rp 15.000</strong>, Anda turut mendukung pengembangan Kantorku sekaligus mendapatkan kode lisensi <strong>PRO Lifetime</strong> untuk Windows Desktop &amp; Android.
         </p>
         <p>
-          Link checkout <strong>Mayar.id</strong> sedang dalam tahap penyambungan oleh penjual (<code>mayarCheckoutUrl</code> di <code>landing/script.js</code>). Sementara waktu, Anda tetap dapat memesan langsung melalui WhatsApp atau Email berikut:
+          Link traktir kopi <strong>Mayar.id</strong> sedang disambungkan. Sementara waktu, Anda bisa langsung konfirmasi lewat WhatsApp untuk mendapatkan QRIS &amp; kode lisensi PRO:
         </p>
         <div style="display:grid; gap:10px; margin-top:14px;">
           <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block">
-            Pesan PRO Rp 15.000 via WhatsApp
+            ☕ Traktir Kopi Rp 15.000 via WhatsApp
           </a>
           <a href="${KANTORKU_SITE_CONFIG.downloadUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-block">
-            Unduh &amp; Coba Paket Gratis Dulu
+            Unduh &amp; Pakai Versi Gratis Dulu
           </a>
         </div>
       `;
