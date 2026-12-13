@@ -5,7 +5,7 @@
 const KANTORKU_SITE_CONFIG = {
   releaseVersion: '0.1.0',
   // Tempel link produk/checkout Mayar.id Anda di sini (contoh: 'https://kantorku.myr.id/p/kantorku-pro')
-  mayarCheckoutUrl: '',
+  mayarCheckoutUrl: 'https://kalonta.myr.id/app/kantorku-pro-lifetime-traktir-kopi',
   // Link halaman rilis/unduhan installer gratis (GitHub Releases / Google Drive / dll.)
   downloadUrl: 'https://github.com/imammukhlish/KantorKu/releases/latest',
   // Nomor WhatsApp format internasional tanpa + atau spasi (contoh: '6281234567890')
